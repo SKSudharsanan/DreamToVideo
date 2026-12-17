@@ -10,7 +10,7 @@
 - **Python 3** and **ffmpeg**: `pip install -r dream-to-cartoon/scripts/requirements.txt`
 
 ## Install
-- **Claude app:** download `dream-to-cartoon.zip` from [Releases](https://github.com/SKSudharsanan/DreamToVideo/releases/latest), then open Settings, find Skills, and upload it.
+- **Claude app:** download [dream-to-cartoon.zip](https://github.com/SKSudharsanan/DreamToVideo/raw/main/dream-to-cartoon.zip), then open Settings, find Skills, and upload it.
 - **Claude Code:** copy the `dream-to-cartoon` folder into `~/.claude/skills/`.
 
 ## Use
