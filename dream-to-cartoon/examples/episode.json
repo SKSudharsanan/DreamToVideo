@@ -1,0 +1,41 @@
+{
+  "output": "example-dream.mp4",
+  "font": "Noto Sans",
+  "font2": "Noto Sans",
+  "fade": 0,
+  "music": [[0, 6.0, "night"], [6.0, 11.0, "desert"], [11.0, 14.0, "comic"]],
+  "music_gain": 0.5,
+  "shots": [
+    {
+      "image": "assets/A.png", "dur": 4.0, "fade_in": 0.4,
+      "camera": [[0, 0.5, 0.5, 1.0], [4.0, 0.5, 0.45, 1.4]],
+      "titles": [{"text": "Dream #1", "at": 0.1, "dur": 1.6}],
+      "lines": [{"audio": "assets/l01.mp3", "at": 0.5, "text": "Just five more minutes of sleep...", "patch": "a_hero"}],
+      "patches": [{"name": "a_hero", "file": "assets/m_A_hero.png", "x": 318, "y": 596, "w": 84, "h": 56, "invert": false}]
+    },
+    {
+      "image": "assets/F.png", "dur": 2.0, "fade_out": 0.3,
+      "camera": [[0, 0.5, 0.4, 1.1], [2.0, 0.5, 0.3, 1.5]],
+      "sfx": [{"kind": "whoosh", "at": 1.6, "gain": 0.6}],
+      "lines": [{"audio": "assets/n01.mp3", "at": 0.2, "text": "That night..."}]
+    },
+    {
+      "image": "assets/B.png", "dur": 5.0,
+      "flash": [[0, 0.3]], "shake": [[0, 0.5, 0.01]],
+      "camera": [[0, 0.3, 0.55, 1.5], [2.4, 0.3, 0.55, 1.6], [2.5, 0.7, 0.25, 1.6], [5.0, 0.7, 0.25, 1.8]],
+      "lines": [
+        {"audio": "assets/l02.mp3", "at": 0.3, "text": "Where am I?!", "patch": "b_hero"},
+        {"audio": "assets/l03.mp3", "at": 2.6, "text": "You leave when the work is done.", "patch": "b_guard"}
+      ],
+      "patches": [
+        {"name": "b_hero", "file": "assets/m_B_hero.png", "x": 185, "y": 695, "w": 84, "h": 56, "invert": false},
+        {"name": "b_guard", "file": "assets/m_B_guard.png", "x": 463, "y": 294, "w": 84, "h": 56, "invert": false}
+      ]
+    },
+    {
+      "image": "assets/C.png", "dur": 3.0,
+      "camera": [[0, 0.5, 0.5, 1.0], [3.0, 0.5, 0.5, 1.1]],
+      "titles": [{"text": "20 DAYS LATER...", "at": 0.1, "dur": 2.8, "style": "Card"}]
+    }
+  ]
+}
