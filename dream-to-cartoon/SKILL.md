@@ -25,6 +25,12 @@ Before anything else, ask:
 3. **Channel name and handle**, and their **profile picture** (an image file).
 4. **Follower or subscriber count**, and **post or video count** (Instagram: also following count, optional).
 5. A one-line bio, optional.
+6. **Background music?** Options:
+   - **Free code-made score** (no cost): set `"music"` sections in episode.json with moods (`lazy`, `night`, `desert`, `comic`, `work`, `triumph`). It follows the story's mood shot by shot.
+   - **ElevenLabs Music** (better sound, **costs ElevenLabs credits**): generate one instrumental track for the whole episode (describe mood, tempo, instruments, "no vocals", the episode length), save it as `assets/music.mp3`, and set `"music_file": "assets/music.mp3"`.
+   - **Their own track** they have rights to: same `"music_file"` key.
+   - **None:** leave both keys out.
+   Either way the music is ducked under the dialogue automatically; set `"music_gain"` (default 0.5) if it is too loud or quiet. Tell them the credit cost before using ElevenLabs Music.
 
 Save the answers as `channel.json` (format in `scripts/make_outro.py`) and use them everywhere:
 - `"format": "shorts"` or `"long"` in episode.json sets 720x1280 or 1280x720. Ask Gemini/ChatGPT for portrait or 16:9 images to match.

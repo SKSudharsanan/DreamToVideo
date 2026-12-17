@@ -109,9 +109,19 @@ def main(cfg_path, out_dir):
 
     json.dump({"fps": FPS, "res": [R.W, R.H], "total_frames": frame0, "shots": shots_out},
               open(os.path.join(out_dir, "timeline.json"), "w"))
-    if cfg.get("music"):
+    bed = None
+    if cfg.get("music_file"):  # a track they made or own (e.g. ElevenLabs Music): looped/trimmed, faded out
+        trk = R.load_audio(os.path.join(base, cfg["music_file"]))
+        need = int(mix_total * R.SR)
+        if len(trk):
+            trk = np.tile(trk, need // len(trk) + 1)[:need]
+            fo = min(len(trk), int(2.0 * R.SR)); trk[-fo:] *= np.linspace(1, 0, fo)
+            fi = min(len(trk), int(0.5 * R.SR)); trk[:fi] *= np.linspace(0, 1, fi)
+            bed = trk / (np.abs(trk).max() or 1) * 0.6
+    elif cfg.get("music"):  # free code-made score
         import music as M
         bed = M.music_bed(mix_total, cfg["music"], R.SR)[: len(mix)]
+    if bed is not None:
         hop = R.SR // 20  # duck the music while someone is talking
         env = np.array([vox[k:k + hop].mean() for k in range(0, len(vox), hop)])
         env = np.repeat((env > 0.01).astype(np.float32), hop)[: len(mix)]

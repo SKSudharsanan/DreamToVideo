@@ -10,6 +10,7 @@ All positions are **fractions of the image** (0..1) unless marked pixels. Times 
   "font2": "Noto Sans",            // font for the translation line
   "fade": 0,                       // default fade per shot; 0 = hard cuts (best for flow)
   "music": [[0, 8.5, "lazy"], [8.5, 20, "desert"]],   // code-made score, ducked under voices
+  "music_file": "assets/music.mp3",  // instead of "music": one track (ElevenLabs Music or their own), looped/trimmed to length
   "music_gain": 0.5,
   "shots": [ ...shot objects... ]
 }
