@@ -1,12 +1,12 @@
 # DreamToVideo
 
-**dream-to-cartoon** is a Claude skill that turns a dream you tell by voice into a short, acted-out 2D cartoon: Instagram Reels, YouTube Shorts, or long-form YouTube. Claude directs, your own Gemini or ChatGPT draws the scenes, ElevenLabs or Fish TTS voices the characters, and Blender animates the mouths. No paid video models: every move is done in code.
+**dream-to-cartoon** is a Claude skill that turns a dream you tell by voice into a short, acted-out 2D cartoon: Instagram Reels, YouTube Shorts, or long-form YouTube. Claude directs, your own Gemini or ChatGPT draws the scenes, ElevenLabs or Fish TTS voices the characters, and code animates the mouths (in Blender if you have it, plain Python + ffmpeg if not). No paid video models: every move is done in code.
 
 ## You need
 - **Claude Pro** (or higher), the director
 - **Gemini or ChatGPT** subscription, for images
 - **ElevenLabs** for voices (free works; paid is faster and lets you clone your voice), or Fish Audio TTS
-- **Blender** (free), for mouth animation and the render
+- **Blender** (free), optional. Without it, Claude renders the same video with Python + ffmpeg
 - **Python 3** and **ffmpeg**: `pip install -r dream-to-cartoon/scripts/requirements.txt`
 
 ## Install
@@ -20,7 +20,7 @@
 
 ## What's inside
 - `dream-to-cartoon/SKILL.md`: the method Claude follows
-- `dream-to-cartoon/scripts/`: renderer, timeline baker, code-drawn mouths, code-made music, Blender scene builder, final mux
+- `dream-to-cartoon/scripts/`: renderer, timeline baker, code-drawn mouths, code-made music, full renderer without Blender, optional Blender scene builder, final mux
 - `dream-to-cartoon/references/`: episode.json format, image prompt templates, posting tips
 - `dream-to-cartoon/examples/episode.json`: a small example episode
 

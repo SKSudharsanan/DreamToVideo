@@ -1,6 +1,6 @@
 ---
 name: dream-to-cartoon
-description: Turn a dream (or any short personal story) told by voice into a lively, acted-out 2D cartoon reel for Instagram/YouTube Shorts, using free tools only (Gemini/ChatGPT images, ElevenLabs or Fish TTS voices, Blender, ffmpeg). Use when someone tells you a dream or story and wants it animated.
+description: Turn a dream (or any short personal story) told by voice into a lively, acted-out 2D cartoon reel for Instagram/YouTube Shorts, using free tools only (Gemini/ChatGPT images, ElevenLabs or Fish TTS voices, Python + ffmpeg, Blender optional). Use when someone tells you a dream or story and wants it animated.
 ---
 
 # Dream to cartoon
@@ -11,7 +11,8 @@ You are the **director**. The person tells you their dream in one long voice not
 - Claude (Pro or higher) as the director.
 - Gemini or ChatGPT (their own subscription) to draw the scene images.
 - ElevenLabs for voices (free tier works, paid is faster and allows voice cloning), or Fish Audio TTS.
-- Blender (free) for the mouth animation and render. Python 3 with `numpy pillow scipy`, and ffmpeg.
+- Python 3 with `numpy pillow scipy`, and ffmpeg. That is enough to render.
+- Blender (free) is optional: use it if installed, otherwise render with `scripts/render_full.py`.
 
 If something is missing, say what and offer the closest free option. Never suggest a paid video model.
 
@@ -62,15 +63,24 @@ It prints a box `{x, y, w, h}` for `episode.json`. Check by overlaying the patch
 ### 6. Build episode.json
 Describe every shot: image, duration, camera keyframes, lines (audio, start time, subtitle text, which mouth patch to flap), titles, sound effects, shakes, flashes, music sections. Full format in `references/episode-format.md`, example in `examples/episode.json`. Set each shot's `dur` so its last line ends about 0.3 s before the cut. Get the audio lengths with `ffprobe`.
 
-### 7. Preview fast, then render in Blender
-- Quick preview with no mouth flaps (seconds to minutes): `python3 scripts/render.py episode.json`
-- Final:
+### 7. Render
+First check what they have: `blender --version` (on a Mac also try `/Applications/Blender.app/Contents/MacOS/Blender --version`).
+
+- **No Blender? Render with Python + ffmpeg (same result: mouth flaps, camera, music, subtitles, watermark):**
+  ```
+  python3 scripts/render_full.py episode.json final.mp4
+  ```
+  It writes `build/` (timeline.json, mix.wav, subs.ass) next to episode.json, then the MP4. Fast: a 60 s video renders in a minute or two.
+- **Blender installed (optional, lets them open and tweak the scene by hand):**
   ```
   python3 scripts/timeline.py episode.json EP_DIR          # bakes timeline.json, mix.wav (voices + sfx + music), subs.ass
   blender -b --factory-startup --python scripts/bg_run.py -- EP_DIR   # builds the scene, renders PNG frames
   bash scripts/mux.sh EP_DIR final.mp4                     # frames + audio + burned subtitles
   ```
-  `EP_DIR` holds `assets/`, and the Blender step writes `episode.blend` there so they can tweak it by hand. It never touches any other .blend file. Expect about half a second per frame.
+  `EP_DIR` holds `assets/`, and the Blender step writes `episode.blend` there. It never touches any other .blend file. Expect about half a second per frame.
+- **Quick draft** (no mouths, no music, seconds): `python3 scripts/render.py episode.json`
+
+If Blender fails for any reason, fall back to `render_full.py` instead of stopping.
 
 Subtitles need a font that covers the language: set `"font"` in episode.json (for example `Noto Sans Tamil`, `Noto Sans Devanagari`) and make sure it is installed.
 
