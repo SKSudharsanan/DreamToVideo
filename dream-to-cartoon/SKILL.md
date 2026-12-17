@@ -10,7 +10,7 @@ You are the **director**. The person tells you their dream in one long voice not
 ## What the person needs
 - Claude (Pro or higher) as the director.
 - Gemini or ChatGPT (their own subscription) to draw the scene images.
-- ElevenLabs for voices (free tier works, paid is faster and allows voice cloning), or Fish Audio TTS.
+- ElevenLabs for voices (free tier works, paid is faster and allows voice cloning), or Fish Audio TTS (free and offline on an Apple Silicon Mac, see step 4).
 - Python 3 with `numpy pillow scipy`, and ffmpeg. That is enough to render.
 - Blender (free) is optional: use it if installed, otherwise render with `scripts/render_full.py`.
 
@@ -48,10 +48,20 @@ Write `script.md` with a cast list (look + voice for each character) and a shot 
 Get a yes on the script before step 3.
 
 ### 3. Images (their Gemini or ChatGPT)
-First make a **character sheet**: all characters side by side, full body, front view, flat 2D cartoon style, plain background. Then for each location, give the person a prompt to paste with the character sheet attached, so faces stay consistent. See `references/image-prompts.md` for templates. Ask for 9:16 or 2:3 portrait images, **mouths closed**, faces large enough to animate. If you can drive their ChatGPT/Gemini app or browser with computer use, you may do it yourself; otherwise hand them the prompts and ask them to drop the images in `assets/`.
+First make a **character sheet**: all characters side by side, full body, front view, flat 2D cartoon style, plain background. Then for each location, give the person a prompt to paste with the character sheet attached, so faces stay consistent. See `references/image-prompts.md` for templates. Ask for 9:16 or 2:3 portrait images, **mouths closed**, faces large enough to animate. If you can drive their ChatGPT/Gemini app or browser with computer use, you may do it yourself; otherwise hand them the prompts and ask them to drop the images in `assets/`. Tips for driving the ChatGPT Mac app: ask the person to leave any full-screen Space first (clicks land on the wrong app otherwise); a newline in the message box sends the message, so type each prompt as one line; attach the character sheet once, send the style rules, then send the scene prompts one by one in the same chat so faces stay consistent; save each image with the share icon then Download.
 
 ### 4. Voices
-One voice per character. ElevenLabs: pick voices from their library (or their cloned voice for the dreamer), use the most expressive multilingual model, and add emotion tags like `[whispers]`, `[shocked]`, `[laughs]` where they help. Fish TTS works the same way. Save one file per line: `assets/l01.mp3`, `assets/l02.mp3`... Never hard-code a voice ID you were not given.
+One voice per character. ElevenLabs: pick voices from their library (or their cloned voice for the dreamer), use the most expressive multilingual model, and add emotion tags like `[whispers]`, `[shocked]`, `[laughs]` where they help. Save one file per line: `assets/l01.mp3`, `assets/l02.mp3`... If the audio link on elevenlabsusercontent.com will not download in your sandbox, use the storage.googleapis.com link the tool also returns. If the person sings or plays something themselves, use their recording as an `sfx` and put the lyrics on screen with `subs`. Never hard-code a voice ID you were not given.
+
+**Free and offline: Fish Audio S2 Pro on an Apple Silicon Mac** (M1 or later, 16 GB RAM or more, about 6 GB disk). No API key, no credits, and it clones any voice from a 5 to 15 second sample plus its transcript. It covers about 100 languages (Tamil tested), and takes inline tags like `[excited]`, `[whisper]`, `[sigh]`, `[pause]`. Install once (needs Python 3.13):
+```
+python3.13 -m venv ~/fish-venv && ~/fish-venv/bin/pip install mlx-speech "tokenizers<1"
+```
+(`tokenizers<1` is needed until mlx-speech supports tokenizers 1.x.) The first run downloads the 4.5 GB model from Hugging Face. Then write `voice/lines.json` (format at the top of `scripts/fish_tts.py`: one reference clip and its exact transcript per character, plus every line with its tags) and run:
+```
+~/fish-venv/bin/python scripts/fish_tts.py voice/lines.json assets/
+```
+It writes `assets/<id>.wav`. Expect 5 to 15 seconds of compute per line without a reference and 15 to 60 with one. Good reference clips: the person's own voice note, or a line from another TTS for characters like kids. Listen before building the episode; regenerate a single line with `scripts/fish_tts.py voice/lines.json assets/ l03`. Fish Audio's paid cloud API (fish.audio) also works if they have a key, and suits Windows or Intel Macs.
 
 ### 5. Mouths (no AI, just code)
 For every speaking face, find the closed lip line in the image (centre x, y, width in pixels, tilt) and draw an open-mouth patch:
@@ -82,7 +92,11 @@ First check what they have: `blender --version` (on a Mac also try `/Application
 
 If Blender fails for any reason, fall back to `render_full.py` instead of stopping.
 
-Subtitles need a font that covers the language: set `"font"` in episode.json (for example `Noto Sans Tamil`, `Noto Sans Devanagari`) and make sure it is installed.
+Subtitles need a font that covers the language: set `"font"` in episode.json (for example `Noto Sans Tamil`, `Noto Sans Devanagari`) and make sure it is installed. Check with `fc-list | grep -i "noto sans tamil"`. If it is missing (fresh Linux sandboxes usually have no Indian-script fonts), install it from Google Fonts, then render:
+```
+mkdir -p ~/.fonts && curl -fLo ~/.fonts/NotoSansTamil.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstamil/NotoSansTamil%5Bwdth,wght%5D.ttf" && fc-cache -f
+```
+(swap `notosanstamil/NotoSansTamil` for `notosansdevanagari/NotoSansDevanagari`, `notosanstelugu/NotoSansTelugu`, etc.). On a Mac, double-click the downloaded .ttf to install it. Without the font, the subtitles show empty boxes.
 
 ### 8. Outro
 Make the animated profile card and append it:

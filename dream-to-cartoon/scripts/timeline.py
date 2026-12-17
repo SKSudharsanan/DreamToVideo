@@ -93,6 +93,10 @@ def main(cfg_path, out_dir):
             add(R.sfx(fx["kind"], fx.get("dur")), t0 + fx["at"], fx.get("gain", 1.0))
         if shot.get("ambience"):
             add(R.drone(shot["dur"], **shot["ambience"]), t0)
+        for sub in shot.get("subs", []):   # subtitle-only lines, e.g. song lyrics over a sung clip
+            subs.append({"start": t0 + sub["at"], "end": t0 + sub["at"] + sub["dur"], "style": "Main", "text": sub.get("text", "")})
+            if sub.get("en"):
+                subs.append({"start": t0 + sub["at"], "end": t0 + sub["at"] + sub["dur"], "style": "En", "text": sub["en"]})
         for title in shot.get("titles", []):
             subs.append({"start": t0 + title["at"], "end": t0 + title["at"] + title["dur"], "style": title.get("style", "Title"), "text": title["text"]})
         shots_out.append({"image": os.path.basename(shot["image"]), "iw": iw, "ih": ih, "frame_start": frame0,

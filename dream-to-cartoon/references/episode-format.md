@@ -26,6 +26,7 @@ Music moods: `lazy`, `night`, `desert`, `comic` (three falling hits, 2 to 3 s), 
 | `lines` | `[{ "audio": "assets/l01.mp3", "at": 0.3, "text": "main-language subtitle", "en": "optional translation", "patch": "mouth patch name", "gain": 1.0 }]` |
 | `patches` | `[{ "name": "s1_hero", "file": "assets/m_A_hero.png", "x": 402, "y": 596, "w": 78, "h": 55, "invert": false }]` box in **pixels**, printed by mouth_draw.py. The patch shows while the linked line is loud. `invert: true` shows it when silent (e.g. a closed-eyes patch). |
 | `titles` | `[{ "text": "Dream #1", "at": 0.1, "dur": 1.6, "style": "Title" }]` styles: `Title` (centre), `Top` (top counter like "Day 21"), `Card` (big yellow card), `CardEn` (italic line under a card). `\N` = line break. |
+| `subs` | `[{ "text": "தூரம் போனதோ...", "en": "Have my dreams drifted?", "at": 0.2, "dur": 5.5 }]` subtitle-only lines with no voice and no mouth movement, for song lyrics over a sung clip or a line in a recording you dropped in as a plain `sfx`. `en` is optional. |
 | `sfx` | `[{ "kind": "whoosh", "at": 2.6, "gain": 0.6, "dur": 4 }]` kinds: `bang`, `whoosh`, `heartbeat`, `tick`, `gasp`, `birds` (`dur` for the looping ones). |
 | `shake` | `[[start, end, amount]]`, amount around 0.008 to 0.015 |
 | `flash` | `[[start, length]]` white flash, good for entering a dream |

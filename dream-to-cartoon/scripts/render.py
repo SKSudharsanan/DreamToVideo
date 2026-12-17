@@ -214,6 +214,10 @@ def main(cfg_path):
             add(sfx(fx["kind"], fx.get("dur")), t0 + fx["at"], fx.get("gain", 1.0))
         if shot.get("ambience"):
             add(drone(dur, **shot["ambience"]), t0)
+        for sub in shot.get("subs", []):
+            subs.append({"start": t0 + sub["at"], "end": t0 + sub["at"] + sub["dur"], "style": "Main", "text": sub.get("text", "")})
+            if sub.get("en"):
+                subs.append({"start": t0 + sub["at"], "end": t0 + sub["at"] + sub["dur"], "style": "En", "text": sub["en"]})
         for title in shot.get("titles", []):
             subs.append({"start": t0 + title["at"], "end": t0 + title["at"] + title["dur"], "style": title.get("style", "Title"), "text": title["text"]})
         t0 += dur
