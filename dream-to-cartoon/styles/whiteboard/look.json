@@ -1,0 +1,18 @@
+{
+ "ink": "#24304a",
+ "line": 0.8,
+ "vignette": 0.08,
+ "body": "stick",
+ "board": "white",
+ "paper": "#fbfcfd",
+ "flash": 0,
+ "lyrics": {
+  "style": "rise",
+  "now": "#e5383b",
+  "sung": "#24304a",
+  "next": "#24304a40",
+  "outline": "#fbfcfd",
+  "sub": "#1d6fd1",
+  "shade": 0
+ }
+}

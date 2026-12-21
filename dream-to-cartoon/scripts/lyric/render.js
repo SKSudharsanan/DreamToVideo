@@ -9,6 +9,9 @@ function pw(){for(const n of['playwright','playwright-core']){try{return require
 const[,,projArg,mode,...rest]=process.argv;if(!projArg||!['stills','video'].includes(mode)){console.error('usage: render.js PROJECT stills TIMES out.jpg | PROJECT video out.mp4 [from to]');process.exit(1)}
 const proj=path.resolve(projArg),read=f=>JSON.parse(fs.readFileSync(path.join(proj,f),'utf8'));
 const song=read('song.json'),data=read('analysis.json');song.fps=data.fps;song.bpm=song.bpm||data.bpm;song.beat0=song.beat0??data.beat0;
+if(song.style){if(!/^[\w-]+$/.test(song.style)){console.error('Bad style name in song.json');process.exit(1)}
+ const f=[path.join(proj,'styles'),path.join(__dirname,'../../styles')].map(d=>path.join(d,song.style,'look.json')).find(f=>fs.existsSync(f));if(!f){console.error('No style named '+song.style);process.exit(1)}
+ const base=JSON.parse(fs.readFileSync(f,'utf8')),o=song.look||{};song.look={...base,...o,lyrics:{...base.lyrics,...o.lyrics}}}
 const build=path.join(proj,'build');fs.mkdirSync(build,{recursive:true});
 const url=p=>pathToFileURL(p).href,js=o=>JSON.stringify(o).replace(/</g,'\\u003c');
 for(const f of[song.font,song.audio,...Object.values(song.images||{})])if(!f||!fs.existsSync(path.join(proj,f))){console.error('Missing file in song.json: '+f);process.exit(1)}

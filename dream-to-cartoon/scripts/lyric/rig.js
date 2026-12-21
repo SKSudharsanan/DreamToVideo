@@ -84,7 +84,7 @@ function head(ch,f){const g={...FACE0,...ch},J=g.joint,X=x=>x-J[0],Y=y=>y-J[1],e
  if(f.earphones)g.ears.forEach((q,i)=>{if(f.earphones=='left'&&i)return;ink(ell(X(q[0]),Y(q[1]),13,14),'#fff',4);ink(rr(X(q[0])-6,Y(q[1])+4,12,38,6),'#fff',4)})}
 // person('hero',{x,y,s,...}): x = centre, y = ground line, s = size (0.4 full body, 0.6 waist-up, 0.8 close-up).
 // If y > 1200 the feet are off screen and the head is kept inside the frame.
-function person(k,o){const ch=CAST[k];SK=ch.skin||'#c8783c';SKD=ch.skinShade||'#a4552a';o={...o};if(ch.body=='dress')dressed(ch,o);else shirted(ch,o)}
+function person(k,o){const ch=CAST[k];SK=ch.skin||'#c8783c';SKD=ch.skinShade||'#a4552a';o={...o};if(LOOK.body=='stick')stick(ch,o);else if(ch.body=='dress')dressed(ch,o);else shirted(ch,o)}
 function shirted(ch,o){if(o.y>1200)o.y=Math.max(o.y,2375*o.s+45);const c={u:330,f:300,w:94,sl:215,cloth:o.cloth||ch.cloth||'#3f8fc9',shade:o.clothShade||ch.clothShade||'#2c6796'};
  at(o.x,o.y,o.rot||0,o.s*(o.flip?-1:1)*(o.sx||1),o.s*(o.sy||1),()=>{
  const ll=o.legL||[.04,-.02],lr=o.legR||[.04,-.02],d=a=>Math.cos(a[0])*480+Math.cos(a[0]+a[1])*470+82;
@@ -112,3 +112,30 @@ function dressed(ch,o){if(o.y>1200)o.y=Math.max(o.y,2165*o.s+60);const pk=o.clot
 // whole-figure cut-out that hops to the beat (background dancers): put its PNG in SONG.images
 function buddy(k,x,y,s,t,ph=0){const im=IMG[k],b=osc(t,2,ph),h=Math.abs(osc(t,2,ph+.25));at(x,y-h*46*s,b*.09,s*(Math.floor(bt(t)/8+ph)%2?1:-1),s*(1+(.5-h)*.07),()=>{C.transform(1,0,-b*.13,1,0,0);C.drawImage(im,-im.width/2,-im.height+20)})}
 function heart(x,y,r,col='#ff2d55',lw=7,face){at(x,y,0,r/50,r/50,()=>{const p=P(p=>{p.moveTo(0,46);p.bezierCurveTo(-80,-10,-50,-62,-18,-46);p.quadraticCurveTo(-4,-40,0,-24);p.quadraticCurveTo(4,-40,18,-46);p.bezierCurveTo(50,-62,80,-10,0,46)});ink(p,col,lw*50/r);C.save();C.globalAlpha*=.55;C.fillStyle='#fff';C.beginPath();C.ellipse(-24,-26,8,13,.6,0,TAU);C.fill();C.restore();if(face)face()})}
+
+// stick figure with the same options as a full person. Told apart by hair, cloth colour (scarf) or hat.
+function stickFace(ch,f){if(LOOK.board=='black')ch={...ch,hair:INK};const e=f.eye||{},b=f.brow||{},w=LOOK.line*16,ln=(...q)=>{C.beginPath();C.moveTo(q[0],q[1]);q.length>4?C.quadraticCurveTo(q[2],q[3],q[4],q[5]):C.lineTo(q[2],q[3]);C.stroke()};
+ C.strokeStyle=INK;C.lineWidth=w;C.lineCap=C.lineJoin='round';
+ if(ch.hairStyle=='long'){C.strokeStyle=ch.hair||INK;C.lineWidth=w*1.5;for(const k of[-1,1])for(const d of[0,34])ln(k*(150-d*.3),-300,k*(236-d),-120,k*(196-d),70);C.strokeStyle=INK;C.lineWidth=w}
+ const h=ell(0,-215,185,195);C.fillStyle=LOOK.paper||'#fff';C.fill(h);C.stroke(h);
+ C.strokeStyle=ch.hair||INK;C.lineWidth=w*1.4;if(ch.hairStyle=='long'){ln(-160,-300,-60,-450,0,-392);ln(0,-392,70,-450,160,-300)}else for(let i=-2;i<3;i++)ln(i*44,-400+Math.abs(i)*12,i*58,-452+Math.abs(i)*16);
+ if(ch.hat){ink(rr(-150,-560,300,170,24),ch.hat,w/2);ink(rr(-220,-410,440,40,20),ch.hat,w/2)}
+ C.strokeStyle=INK;C.lineWidth=w*.8;for(const k of[-1,1]){const x=k*66+(e.lx||0)*20,y=-245+(e.ly||0)*16,op=e.open??1;
+  if(e.heart)heart(k*66,-245,34*(1+.3*(e.heart-1)),'#ff1f4b',4);else if(e.happy||op<.12)ln(k*66-30,-238,k*66,e.happy?-278:-218,k*66+30,-238);else{C.fillStyle=INK;C.fill(ell(x,y,e.pin?9:17,e.pin?9:26*op))}
+  const r=(b.r||0)*22,a=-(b.a||0)*60;ln(k*66-34,-306-r+(k<0?1:-1)*-a*.5*-1,k*66+34,-306-r+(k<0?-1:1)*-a*.5*-1)}
+ mouth(0,-140,56,f.mouth||{});if(f.blush){C.globalAlpha=f.blush*.4;C.fillStyle='#ff4a4a';for(const k of[-1,1])C.fill(ell(k*120,-185,28,16));C.globalAlpha=1}
+ if(f.tear||f.sweat){C.fillStyle='#4aa8e8';for(const k of[-1,1])C.fill(ell(k*76,-200+((f.tear||0)*1.7+k*.25+1)%1*90,9,16))}
+ if(f.earphones){C.strokeStyle=INK;C.lineWidth=w;C.beginPath();C.arc(0,-230,206,Math.PI*1.08,Math.PI*1.92);C.stroke();for(const k of[-1,1])ink(ell(k*200,-205,26,44),ch.cloth||'#ff5d5d',w/2)}}
+function stick(ch,o){const dress=ch.body=='dress';if(o.y>1200)o.y=Math.max(o.y,2330*o.s+(ch.hat?110*o.s:0)+45);const w=LOOK.line*24,col=o.cloth||ch.cloth;
+ at(o.x,o.y,o.rot||0,o.s*(o.flip?-1:1),o.s*(o.sy||1),()=>{const ll=o.legL||[.12,-.04],lr=o.legR||[.12,-.04],D=a=>Math.cos(a[0])*480+Math.cos(a[0]+a[1])*500;
+ C.translate(o.dx||0,-Math.max(D(ll),D(lr))-(o.jump||0));const L=(q,c=INK,z=w)=>{C.strokeStyle=c;C.lineWidth=z;C.lineCap=C.lineJoin='round';C.beginPath();q.forEach((p,i)=>i?C.lineTo(...p):C.moveTo(...p));C.stroke()};
+ for(const[k,a]of[[-1,ll],[1,lr]]){const x=k*Math.sin(a[0])*480,y=Math.cos(a[0])*480,X=x+k*Math.sin(a[0]+a[1])*500,Y=y+Math.cos(a[0]+a[1])*500;L([[0,0],[x,y],[X,Y],[X+k*80,Y]])}
+ C.rotate(o.lean||0);L([[0,0],[0,-800]]);
+ if(dress){const p=poly([[0,-640],[250+(o.sway||0)*50,330],[-250+(o.sway||0)*50,330]]);C.fillStyle=LOOK.board?LOOK.paper:col||LOOK.paper;C.fill(p);C.strokeStyle=LOOK.board&&col?col:INK;C.lineWidth=w;C.stroke(p)}
+ else if(col)L([[-52,-742],[0,-712],[52,-742],[0,-712],[46,-560]],col,w*1.9);
+ const A=()=>{for(const[k,a]of[[-1,o.armL||[.35,.1]],[1,o.armR||[.35,.1]]]){const x=k*Math.sin(a[0])*330,y=-650+Math.cos(a[0])*330,g=a[0]+a[1],X=x+k*Math.sin(g)*330,Y=y+Math.cos(g)*330;L([[0,-650],[x,y],[X,Y]]);
+  if(a[2]=='mic'){L([[X-k*20,Y+60],[X-k*50,Y-60]],INK,w*1.3);ink(ell(X-k*60,Y-100,44,48),LOOK.paper||'#fff',w/3)}
+  else if(a[2]=='flower'){L([[X,Y+60],[X,Y-120]],'#3f9a4c',w*.8);ink(ell(X,Y-160,50,46),'#ff3b5c',w/3)}
+  else if(a[2]=='open'||a[2]=='point'){for(const d of a[2]=='open'?[-.5,0,.5]:[0])L([[X,Y],[X+k*Math.sin(g+d)*80,Y+Math.cos(g+d)*80]],INK,w*.75)}
+  else{C.fillStyle=INK;C.fill(ell(X,Y,w*.95,w*.95))}}};
+ const HD=()=>at(o.hx||0,-790+(o.hy||0),o.hr||0,1,1,()=>stickFace(ch,o.face||{}));if(o.front){HD();A()}else{A();HD()}})}

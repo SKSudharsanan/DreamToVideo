@@ -1,4 +1,5 @@
 {
+ "style": "papercut",
  "title": "Paper Boat",
  "titleAt": [
   0.4,
@@ -9,21 +10,6 @@
  "lang": "en",
  "handle": "@yourhandle",
  "images": {},
- "look": {
-  "ink": "#2f4858",
-  "line": 0.55,
-  "vignette": 0.12,
-  "lyrics": {
-   "style": "box",
-   "box": "#f26a4f",
-   "now": "#ffffff",
-   "sung": "#2f4858",
-   "next": "#2f485866",
-   "outline": "#fffaf0",
-   "sub": "#2f4858",
-   "shade": 0
-  }
- },
  "cast": {
   "singer": {
    "body": "dress",

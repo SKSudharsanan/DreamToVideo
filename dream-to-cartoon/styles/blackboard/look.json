@@ -1,0 +1,19 @@
+{
+ "ink": "#f3f1e6",
+ "line": 0.7,
+ "vignette": 0.35,
+ "body": "stick",
+ "board": "black",
+ "paper": "#23483f",
+ "grain": 0.55,
+ "flash": 0,
+ "lyrics": {
+  "style": "sweep",
+  "now": "#ffe066",
+  "sung": "#f3f1e6",
+  "next": "#f3f1e655",
+  "outline": "#1b3a33",
+  "sub": "#a9e5d0",
+  "shade": 0
+ }
+}

@@ -20,13 +20,26 @@
 2. Say: "Make this into a cartoon with the dream-to-cartoon skill."
 3. Approve the script, make the images it asks for, and Claude does the rest.
 
-### Quick command
+### Commands
 ```
-/dtc --type lyric --song song.mp3 --character new --full-code true
-/dtc --type lyric --song song.mp3 --character-sheet my-characters.png
-/dtc --type dream
+/dtc lyric --song song.mp3 --style stickman --character new
+/dtc lyric --song song.mp3 --style comic --character-sheet my-characters.png
+/dtc dream --style papercut
+/dtc styles
+/dtc new-style
+/dtc outro
 ```
-More options: `--lyrics`, `--sub english`, `--handle @you`, `--look "paper cut, pastel"`. Leave out what you don't know and Claude will ask. `/dtc` is a small helper skill: install [dtc.zip](https://github.com/SKSudharsanan/DreamToVideo/raw/main/dtc.zip) the same way as the main skill, next to it. Without it, use `/dream-to-cartoon` with the same options.
+| command | what it makes |
+|---|---|
+| `dream` | a dream or story as an acted-out cartoon |
+| `lyric` | a song as a cartoon lyric video |
+| `outro` | a follow card for the end |
+| `styles` | shows the styles |
+| `new-style` | builds your own style |
+
+**Styles:** `comic`, `papercut`, `stickman`, `whiteboard`, `blackboard`. More options: `--lyrics`, `--sub english`, `--handle @you`, `--look "pastel, rainy"`. Leave out what you don't know and Claude will ask.
+
+`/dtc` is a small helper skill: install [dtc.zip](https://github.com/SKSudharsanan/DreamToVideo/raw/main/dtc.zip) the same way as the main skill, next to it. Without it, use `/dream-to-cartoon` with the same words.
 
 ### Make a lyric video
 1. Give Claude your song file and the lyrics, and say: "Make a lyric video with the dream-to-cartoon skill."
@@ -36,7 +49,9 @@ More options: `--lyrics`, `--sub english`, `--handle @you`, `--look "paper cut, 
 Lyric videos also need **Node.js** and **Playwright**: `npm install -g playwright && npx playwright install chromium`. You don't need Gemini, ChatGPT, ElevenLabs or Blender for them.
 
 ## What's inside
-- `dream-to-cartoon/SKILL.md`: the method Claude follows
+- `dream-to-cartoon/SKILL.md`: the list of commands and options
+- `dream-to-cartoon/commands/`: the method for each command
+- `dream-to-cartoon/styles/`: one folder per style
 - `dream-to-cartoon/scripts/`: renderer, timeline baker, code-drawn mouths, code-made music, full renderer without Blender, optional Blender scene builder, final mux
 - `dream-to-cartoon/scripts/lyric/`: lyric video tools (beat finder, tap-to-time page, character cutter, animated puppets, renderer)
 - `dream-to-cartoon/references/`: episode.json format, image prompt templates, posting tips

@@ -1,0 +1,17 @@
+{
+ "ink": "#1d1d28",
+ "line": 1,
+ "vignette": 0,
+ "body": "stick",
+ "paper": "#ffffff",
+ "flash": 0,
+ "lyrics": {
+  "style": "pop",
+  "now": "#ff3b5c",
+  "sung": "#1d1d28",
+  "next": "#1d1d2840",
+  "outline": "#ffffff",
+  "sub": "#4a4a5a",
+  "shade": 0
+ }
+}
