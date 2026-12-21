@@ -7,6 +7,28 @@ description: Turn a dream (or any short personal story) told by voice into a liv
 
 You are the **director**. The person tells you their dream in one long voice note (Claude voice mode, Wispr Flow, or any dictation). You turn it into a cartoon where the characters **act and speak**, not a narrated storybook. Everything moves with code: no paid AI video models.
 
+## Quick command
+People can start with options, through `/dtc` (the small helper skill in this repository) or `/dream-to-cartoon`:
+```
+/dtc --type lyric --song song.mp3 --character new --full-code true
+```
+| option | values | if missing |
+|---|---|---|
+| `--type` (or `--video-type`) | `lyric` or `dream` | `lyric` if there is a song, otherwise `dream` |
+| `--song` | the song file, or "attached" | use the attached audio; if there is none, ask |
+| `--lyrics` | text or a file | use lyrics saved in the song file and confirm them; otherwise ask |
+| `--character` | `new` (Claude designs them) | `new` for lyric videos |
+| `--character-sheet` | an image of their characters | wins over `--character` |
+| `--full-code` | `true` or `false` | `true` for lyric, `false` for dream |
+| `--sub` | second language under the lyrics, or `none` | ask |
+| `--handle` | their channel handle | ask |
+| `--look` | any style in words, such as "paper cut, pastel" | design one from the lyrics |
+
+- Read options loosely: phones turn `--` into a long dash, and names may have a space (`--video type`). An unknown option is a wish to follow, not an error.
+- `--full-code true`: everything is drawn in code. `false`, for a lyric video: backgrounds may be pictures the person makes in Gemini or ChatGPT; characters and lyrics stay in code.
+- `--type dream --full-code true` is not supported yet. Say so, and offer the normal dream flow.
+- Do not ask for anything the options already answer. Ask for everything that is missing in one message. The story still needs their yes before you build.
+
 **Did they bring a song?** For a lyric video, follow `references/lyric-video.md` instead of the flow below. It needs no images and no voices.
 
 ## What the person needs

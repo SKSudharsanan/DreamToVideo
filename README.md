@@ -13,12 +13,20 @@
 
 ## Install
 - **Claude app:** download [dream-to-cartoon.zip](https://github.com/SKSudharsanan/DreamToVideo/raw/main/dream-to-cartoon.zip), then open Settings, find Skills, and upload it.
-- **Claude Code:** copy the `dream-to-cartoon` folder into `~/.claude/skills/`.
+- **Claude Code:** copy the `dream-to-cartoon` and `dtc` folders into `~/.claude/skills/`.
 
 ## Use
 1. Open Claude voice mode (or Wispr Flow, or any dictation) and tell your whole dream, every detail you remember.
 2. Say: "Make this into a cartoon with the dream-to-cartoon skill."
 3. Approve the script, make the images it asks for, and Claude does the rest.
+
+### Quick command
+```
+/dtc --type lyric --song song.mp3 --character new --full-code true
+/dtc --type lyric --song song.mp3 --character-sheet my-characters.png
+/dtc --type dream
+```
+More options: `--lyrics`, `--sub english`, `--handle @you`, `--look "paper cut, pastel"`. Leave out what you don't know and Claude will ask. `/dtc` is a small helper skill: install [dtc.zip](https://github.com/SKSudharsanan/DreamToVideo/raw/main/dtc.zip) the same way as the main skill, next to it. Without it, use `/dream-to-cartoon` with the same options.
 
 ### Make a lyric video
 1. Give Claude your song file and the lyrics, and say: "Make a lyric video with the dream-to-cartoon skill."
