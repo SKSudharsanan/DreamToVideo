@@ -1,0 +1,78 @@
+{
+ "title": "Paper Boat",
+ "titleAt": [
+  0.4,
+  3.4
+ ],
+ "audio": "assets/demo.mp3",
+ "font": "assets/font.ttf",
+ "lang": "en",
+ "handle": "@yourhandle",
+ "images": {},
+ "look": {
+  "ink": "#2f4858",
+  "line": 0.55,
+  "vignette": 0.12,
+  "lyrics": {
+   "style": "box",
+   "box": "#f26a4f",
+   "now": "#ffffff",
+   "sung": "#2f4858",
+   "next": "#2f485866",
+   "outline": "#fffaf0",
+   "sub": "#2f4858",
+   "shade": 0
+  }
+ },
+ "cast": {
+  "singer": {
+   "body": "dress",
+   "hairStyle": "long",
+   "hair": "#5b3a5e",
+   "skin": "#e9b18c",
+   "skinShade": "#cf8d69",
+   "cloth": "#4fb3a5",
+   "clothShade": "#358a7f",
+   "trim": "#fffaf0",
+   "shoe": "#f26a4f",
+   "iris": "#35604f",
+   "lashes": true,
+   "lips": true
+  },
+  "friend": {
+   "body": "shirt",
+   "hair": "#c9793a",
+   "skin": "#f0c4a0",
+   "skinShade": "#d59c76",
+   "cloth": "#f4b942",
+   "clothShade": "#cf9526",
+   "pants": "#5a6f86",
+   "pantsShade": "#455769",
+   "iris": "#3f6f8f"
+  }
+ },
+ "lines": [
+  {
+   "t": 4.0,
+   "text": "I made a paper boat",
+   "sub": "optional second language goes here"
+  },
+  {
+   "t": 6.0,
+   "text": "and put your name on it"
+  },
+  {
+   "t": 8.0,
+   "text": "the rain took it away"
+  },
+  {
+   "t": 10.0,
+   "text": "come back!",
+   "big": true
+  },
+  {
+   "t": 12.0,
+   "text": "it sailed right to your door"
+  }
+ ]
+}

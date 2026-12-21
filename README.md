@@ -2,6 +2,8 @@
 
 **dream-to-cartoon** is a Claude skill that turns a dream you tell by voice into a short, acted-out 2D cartoon: Instagram Reels, YouTube Shorts, or long-form YouTube. Claude directs, your own Gemini or ChatGPT draws the scenes, ElevenLabs or Fish TTS voices the characters, and code animates the mouths (in Blender if you have it, plain Python + ffmpeg if not). No paid video models: every move is done in code.
 
+**New: lyric videos.** Give it a song you made (Suno works well) and the lyrics. You get a landscape cartoon where characters act out the song, dance on the beat, sing along, and every word lights up as it's sung. It's drawn entirely in code: no images or voices to generate.
+
 ## You need
 - **Claude Pro** (or higher), the director
 - **Gemini or ChatGPT** subscription, for images
@@ -18,11 +20,20 @@
 2. Say: "Make this into a cartoon with the dream-to-cartoon skill."
 3. Approve the script, make the images it asks for, and Claude does the rest.
 
+### Make a lyric video
+1. Give Claude your song file and the lyrics, and say: "Make a lyric video with the dream-to-cartoon skill."
+2. Approve the story. Use your own character sheet, or let Claude draw the characters in code.
+3. Tap along once in a small web page so the words land on time, and Claude renders the video.
+
+Lyric videos also need **Node.js** and **Playwright**: `npm install -g playwright && npx playwright install chromium`. You don't need Gemini, ChatGPT, ElevenLabs or Blender for them.
+
 ## What's inside
 - `dream-to-cartoon/SKILL.md`: the method Claude follows
 - `dream-to-cartoon/scripts/`: renderer, timeline baker, code-drawn mouths, code-made music, full renderer without Blender, optional Blender scene builder, final mux
+- `dream-to-cartoon/scripts/lyric/`: lyric video tools (beat finder, tap-to-time page, character cutter, animated puppets, renderer)
 - `dream-to-cartoon/references/`: episode.json format, image prompt templates, posting tips
 - `dream-to-cartoon/examples/episode.json`: a small example episode
+- `dream-to-cartoon/examples/lyric/`: a 16-second example lyric video
 
 ## License
 **Free to use, credit required, no reproducing.** In plain words:

@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf8><meta name=viewport content="width=device-width"><title>Tap the lyrics</title>
+<style>body{font:18px system-ui;max-width:640px;margin:20px auto;padding:0 16px}textarea,button,audio{width:100%;box-sizing:border-box;font:inherit}textarea{height:150px}button{padding:14px;margin:6px 0}#tap{padding:44px;font-size:26px;font-weight:700}#now{font-size:30px;font-weight:700;min-height:44px}#next{color:#777}</style>
+<h2>Tap the lyrics</h2><p>1. Pick the song. 2. Paste the lyrics, one sung line per row. 3. Press play and tap the big button (or the space bar) at the moment each line starts.</p>
+<input type=file id=f accept="audio/*"><textarea id=l placeholder="One line per row"></textarea><audio id=a controls></audio>
+<div id=now></div><div id=next></div><button id=tap>TAP when this line starts</button><button id=undo>Undo last tap (goes back 3 seconds)</button><p>Result, paste it back to Claude:</p><textarea id=o readonly></textarea>
+<script>const $=i=>document.getElementById(i);let T=[];const L=()=>$('l').value.split('\n').map(s=>s.trim()).filter(s=>s&&!/^\[.*\]$/.test(s));
+function show(){const l=L();$('now').textContent=l[T.length]||(l.length?'All lines done':'');$('next').textContent=l[T.length+1]||'';$('o').value=JSON.stringify(T.map((t,i)=>({t,text:l[i]})),null,1)}
+$('f').onchange=e=>{if(e.target.files[0])$('a').src=URL.createObjectURL(e.target.files[0])};$('l').oninput=show;
+const tap=()=>{if(T.length<L().length&&!$('a').paused){T.push(+Math.max(0,$('a').currentTime-.12).toFixed(2));show()}};$('tap').onclick=tap;$('undo').onclick=()=>{if(T.length){T.pop();$('a').currentTime=Math.max(0,$('a').currentTime-3);show()}};
+addEventListener('keydown',e=>{if(e.code=='Space'&&e.target.tagName!='TEXTAREA'){e.preventDefault();if(!e.repeat)tap()}});show()</script>

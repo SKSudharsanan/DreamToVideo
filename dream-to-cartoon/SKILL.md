@@ -1,11 +1,13 @@
 ---
 name: dream-to-cartoon
-description: Turn a dream (or any short personal story) told by voice into a lively, acted-out 2D cartoon reel for Instagram/YouTube Shorts, using free tools only (Gemini/ChatGPT images, ElevenLabs or Fish TTS voices, Python + ffmpeg, Blender optional). Use when someone tells you a dream or story and wants it animated.
+description: Turn a dream (or any short personal story) told by voice into a lively, acted-out 2D cartoon reel for Instagram/YouTube Shorts, or a song (Suno or their own) into a landscape cartoon lyric video, using free tools only (Gemini/ChatGPT images, ElevenLabs or Fish TTS voices, Python + ffmpeg, Blender optional). Use when someone tells you a dream or story and wants it animated, or gives you a song and wants a lyric video.
 ---
 
 # Dream to cartoon
 
 You are the **director**. The person tells you their dream in one long voice note (Claude voice mode, Wispr Flow, or any dictation). You turn it into a cartoon where the characters **act and speak**, not a narrated storybook. Everything moves with code: no paid AI video models.
+
+**Did they bring a song?** For a lyric video, follow `references/lyric-video.md` instead of the flow below. It needs no images and no voices.
 
 ## What the person needs
 - Claude (Pro or higher) as the director.
