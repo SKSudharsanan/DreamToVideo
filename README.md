@@ -12,7 +12,7 @@
 - **Python 3** and **ffmpeg**: `pip install -r dream-to-cartoon/scripts/requirements.txt`
 
 ## Install
-- **Claude app:** download [dream-to-cartoon.zip](https://github.com/SKSudharsanan/DreamToVideo/raw/main/dream-to-cartoon.zip), then open Settings, find Skills, and upload it.
+- **Claude app:** download [dream-to-cartoon.zip](https://github.com/SKSudharsanan/DreamToVideo/releases/latest/download/dream-to-cartoon.zip), then open Settings, find Skills, and upload it.
 - **Claude Code:** copy the `dream-to-cartoon` and `dtc` folders into `~/.claude/skills/`.
 
 ## Use
@@ -39,7 +39,7 @@
 
 **Styles:** `comic`, `papercut`, `stickman`, `whiteboard`, `blackboard`. More options: `--lyrics`, `--sub english`, `--handle @you`, `--look "pastel, rainy"`. Leave out what you don't know and Claude will ask.
 
-`/dtc` is a small helper skill: install [dtc.zip](https://github.com/SKSudharsanan/DreamToVideo/raw/main/dtc.zip) the same way as the main skill, next to it. Without it, use `/dream-to-cartoon` with the same words.
+`/dtc` is a small helper skill: install [dtc.zip](https://github.com/SKSudharsanan/DreamToVideo/releases/latest/download/dtc.zip) the same way as the main skill, next to it. Without it, use `/dream-to-cartoon` with the same words.
 
 ### Make a lyric video
 1. Give Claude your song file and the lyrics, and say: "Make a lyric video with the dream-to-cartoon skill."

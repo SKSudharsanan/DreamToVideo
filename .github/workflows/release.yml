@@ -1,0 +1,35 @@
+name: Build skill zips and release
+
+on:
+  push:
+    branches: [main]
+    paths: ["dream-to-cartoon/**", "dtc/**", ".github/workflows/release.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build one zip per skill
+        run: |
+          set -euo pipefail
+          for skill in dream-to-cartoon dtc; do
+            test -f "$skill/SKILL.md"
+            grep -qx "name: $skill" "$skill/SKILL.md"
+            zip -qr "$skill.zip" "$skill" -x '*/__pycache__/*' '*.DS_Store'
+            unzip -tq "$skill.zip"
+          done
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ github.run_number }}" dream-to-cartoon.zip dtc.zip \
+            --target "$GITHUB_SHA" --latest --title "DreamToVideo v${{ github.run_number }}" \
+            --notes "Download **dream-to-cartoon.zip** and **dtc.zip**, then upload both in the Claude app under Settings > Skills."
