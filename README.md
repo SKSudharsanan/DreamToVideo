@@ -2,7 +2,9 @@
 
 **dream-to-cartoon** is a Claude skill that turns a dream you tell by voice into a short, acted-out 2D cartoon: Instagram Reels, YouTube Shorts, or long-form YouTube. Claude directs, your own Gemini or ChatGPT draws the scenes, ElevenLabs or Fish TTS voices the characters, and code animates the mouths (in Blender if you have it, plain Python + ffmpeg if not). No paid video models: every move is done in code.
 
-**New: lyric videos.** Give it a song you made (Suno works well) and the lyrics. You get a landscape cartoon where characters act out the song, dance on the beat, sing along, and every word lights up as it's sung. It's drawn entirely in code: no images or voices to generate.
+**New: voxel stories.** Tell a story and get it acted by 3D voxel people in a world drawn fully in code, with mouths that follow the voice. No images to make: `/dtc dream --style voxel`.
+
+**Lyric videos.** Give it a song you made (Suno works well) and the lyrics. You get a landscape cartoon where characters act out the song, dance on the beat, sing along, and every word lights up as it's sung. It's drawn entirely in code: no images or voices to generate.
 
 ## You need
 - **Claude Pro** (or higher), the director
@@ -25,6 +27,7 @@
 /dtc lyric --song song.mp3 --style stickman --character new
 /dtc lyric --song song.mp3 --style comic --character-sheet my-characters.png
 /dtc dream --style papercut
+/dtc dream --style voxel
 /dtc styles
 /dtc new-style
 /dtc outro
@@ -37,7 +40,7 @@
 | `styles` | shows the styles |
 | `new-style` | builds your own style |
 
-**Styles:** `comic`, `papercut`, `stickman`, `whiteboard`, `blackboard`. More options: `--lyrics`, `--sub english`, `--handle @you`, `--look "pastel, rainy"`. Leave out what you don't know and Claude will ask.
+**Styles:** `comic`, `papercut`, `stickman`, `whiteboard`, `blackboard`, `voxel` (dream only; needs Node.js, Playwright and three.js). More options: `--lyrics`, `--sub english`, `--handle @you`, `--look "pastel, rainy"`. Leave out what you don't know and Claude will ask.
 
 `/dtc` is a small helper skill: install [dtc.zip](https://github.com/SKSudharsanan/DreamToVideo/releases/latest/download/dtc.zip) the same way as the main skill, next to it. Without it, use `/dream-to-cartoon` with the same words.
 
