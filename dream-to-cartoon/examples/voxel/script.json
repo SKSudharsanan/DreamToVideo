@@ -1,0 +1,21 @@
+{
+ "style": "voxel",
+ "format": "tall",
+ "ambience": "sea",
+ "font": "assets/font.ttf",
+ "handle": "@yourhandle",
+ "tail": 1.6,
+ "hook": "No ship came for\n40 years",
+ "cast": {
+  "keeper": { "color": "#ffd9a0" },
+  "girl": { "color": "#a8e6ff" }
+ },
+ "lines": [
+  { "id": "ask", "who": "girl", "dur": 3, "gap": 0.6, "text": "No ship came for 40 years. Why do you light it?", "sub": "optional second language goes here" },
+  { "id": "answer", "who": "keeper", "dur": 2.4, "gap": 0.7, "text": "Tonight, you came." },
+  { "id": "wow", "who": "girl", "dur": 1.6, "gap": 0.5, "text": "Look! A ship!" }
+ ],
+ "sounds": [
+  { "at": "wow", "type": "bell", "shift": -0.3 }
+ ]
+}

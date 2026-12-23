@@ -4,7 +4,7 @@ A dream or any short personal story, told by voice, becomes an acted-out cartoon
 
 You are the **director**. The person tells you their dream in one long voice note (Claude voice mode, Wispr Flow, or any dictation). The characters **act and speak**; it is not a narrated storybook.
 
-**Style:** read `styles/<name>/style.md` and use its "Dream videos" words in every image prompt, including the character sheet. Default: `comic`.
+**Style:** read `styles/<name>/style.md` and use its "Dream videos" words in every image prompt, including the character sheet. Default: `comic`. The style `voxel` is made in another way: follow `commands/voxel.md` instead of this file.
 
 ## What the person needs
 - Claude (Pro or higher) as the director.
