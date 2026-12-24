@@ -32,15 +32,21 @@ Copy `examples/clay/` to a new folder (`PROJECT`), make an `assets` folder in it
 
 **Moving things.** `piece.at(place, rot, scale)` moves a lump, `piece.sculpt(solid, cell)` gives it a new shape in this photo, `piece.show(False)` hides it. Set `show` in every shot of that place.
 
-**People.** `a = s.person('name', looks)`, where the name is the `who` of their lines. Looks: `skin shirt pants shoe skirt tie buttons` (colours), `sleeve` (.3 short, 1 long), `hair` (`short messy curly long bun braids pigtails bald beanie`; pigtails are tied with a `ribbon` colour), `hairColor`, `brow`, `beard` (`full moustache`), `beardColor`, `glasses` (colour), `iris`, `nose` (size), `noseColor`, `tall` (.75 is a child), `wide`, `head` (size), `eye`, `mouth` and `brows` (sizes), `lips` and `cheeks` (colours), `chubby` 0 to 1.
+**People.** `a = s.person('name', looks)`, where the name is the `who` of their lines. Looks: `skin shirt pants shoe skirt tie buttons` (colours), `sleeve` (.3 short, 1 long), `hair` (`short messy curly waves long bun braids pigtails bald beanie`; `waves` is a head of separate rolled curls, `pigtails` two bunches of curls tied with a `ribbon` colour, or flower clips with a `flower` colour), `hairColor`, `brow`, `beard` (`full moustache trim`; `trim` is short and brushed and leaves room for a smile), `beardColor`, `glasses` (colour), `iris`, `nose` (size), `noseColor`, `tall` (.75 is a child), `wide`, `head` (size), `eye`, `mouth` and `brows` (sizes), `lips` and `cheeks` (colours), `chubby` 0 to 1, `ears` and `limb` (sizes), `lashes` True, `bindi` (colour). Clothes: `collar` True with rolled sleeves, `dress` (colour: a pinafore over the shirt), `socks` (colour), `sandals` True.
 
-A cute child: `tall=.6, wide=.88, head=.9, eye=1.38, nose=.45, brows=.55, mouth=.68, chubby=1`, a `cheeks` colour a little redder than the skin and short sleeves. An `eye` above 1.15 becomes big and shiny with lashes. The normal face made small looks like a grumpy adult.
+A cute child: `tall=.6, wide=.88, head=.9, eye=1.38, nose=.45, brows=.55, mouth=.68, chubby=1`, a `cheeks` colour a little redder than the skin and short sleeves. An `eye` above 1.15 becomes big and shiny with lashes. The normal face made small looks like a grumpy adult. Grown-ups next to such a child look best in the same family: `eye` about 1.18, `ears=1.3, limb=1.2` and `collar`.
 
 **Acting.** `a.play(at, turn, look=(side, up), eyes=(side, up), feel=..., ...)` in every shot, with
 - `feel`: `calm happy joy sad angry shocked worried proud tired strain cry` and `fake` (a smile that isn't meant); `mouth` forces a mouth shape. Either can be a pair, one for each half of the face; `blink` True or False
 - `hands=(left, right)`: where each hand goes, `(x, y, z)` from the puppet's feet; None hangs down. `aim` is where the fingers point, `curl` 0 to 1 closes them. Hand 0 is on the left of the picture
-- `lean=(side, forward)`, `roll_` (head to one side), `sit` 0 to 1, `hop`, `walk` (goes up by 1 for every two steps; move `at` with it)
+- `lean=(side, forward)`, `roll_` (head to one side), `sit` 0 to 1, `kneel` 0 to 1 (down on both knees, for a hug at a child's height), `hop`, `walk` (goes up by 1 for every two steps; move `at` with it)
 - **the clay:** `squash` (.5 is pressed flat, 1.3 pulled long), `mould={'block': 1}` for the head and `bodyMould` for the body (`block ball cone coin pole`, 0 to 1), `change=` new looks part of the way (mix colours with `v.tint(a, b, k)`), `tears` 0 to 1, `mark` 0 to 1 for a thumbprint on the chest (its colour is the look `mark`), `dents=[solid, ...]` presses solids into the head
+
+**A hug.** Let the grown-up kneel, stand the two so that their bodies just touch, close both pairs of eyes (`feel="happy", blink=True`) and send each hand to a point on the other one's back. Look at it from the front and from the side: arms that go through a body are the most common mistake.
+
+**The whole picture.** `script.json` may have a `look`: `light` (1 is normal, 1.4 brighter), `contrast` (a Blender AgX look, such as `"AgX - Punchy"`), `prints` (fingerprints, 1 is normal, .2 almost smooth) and `creases` (fine wrinkles, 0 to 1; .3 is plenty).
+
+**If they send a picture they like,** put it beside a still and compare part by part: hair, eyes, mouth, beard, hands, clothes, light. Match how it is made, not somebody else's character.
 
 **Camera.** `v.cam(from, to, fov, focus=point, blur=1)`. In a tall video: whole body about 4.4 metres away with fov 28, face about 2.4 with fov 27. Cut to the person who speaks, just before their first word.
 

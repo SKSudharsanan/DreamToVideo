@@ -49,6 +49,7 @@ import clay as C
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
+C.PRINTS, C.CREASES = float(LOOK.get("prints", 1)), float(LOOK.get("creases", 0))
 now = {"t": 0.0, "pose": 0}
 
 # ---------------------------------------------------------------- the camera and Cycles
@@ -63,7 +64,7 @@ short = 432 if DRAFT else int(LOOK["size"])
 scene.render.resolution_x, scene.render.resolution_y = [round(v * short / 1080 / 2) * 2 for v in OUT]
 scene.render.image_settings.file_format, scene.render.image_settings.quality = "JPEG", 96
 scene.view_settings.view_transform = "AgX"
-scene.view_settings.look = "AgX - Medium High Contrast"
+scene.view_settings.look = LOOK.get("contrast", "AgX - Medium High Contrast")
 prefs = bpy.context.preferences.addons.get("cycles")
 if prefs:  # a graphics card makes this many times faster
     for kind in ("METAL", "OPTIX", "CUDA", "HIP"):
