@@ -381,7 +381,8 @@ FEEL = {"calm": {}, "happy": dict(m="smile", brow=.35, open=.95), "joy": dict(m=
 class Puppet:
     """A clay person. play() poses the whole body; hands, gaze and squeezing are its options."""
     LOOKS = dict(skin="#d98e62", shirt="#3f7fb5", pants="#4b4a5e", shoe="#5b3524", hair="short", hairColor="#2b1b14", tall=1.0, wide=1.0, nose=1.0, noseColor=None, iris="#2a1a12",
-                 brow=None, sleeve=1.0, beard=None, beardColor=None, glasses=None, skirt=None, buttons=None, tie=None, head=1.0, mark="#ffc53a")
+                 brow=None, sleeve=1.0, beard=None, beardColor=None, glasses=None, skirt=None, buttons=None, tie=None, head=1.0, mark="#ffc53a",
+                 eye=1.0, brows=1.0, lips=None, cheeks=None, ribbon="#e2574c", chubby=0, mouth=1.0)
 
     def __init__(s, coll, name, looks, now, speaking):
         bad = set(looks) - set(s.LOOKS)
@@ -393,7 +394,7 @@ class Puppet:
         for o in (s.root, s.neck): coll.objects.link(o)
         s.neck.parent = s.root
         s.body = {n: Piece(coll, None, s.root) for n in ("shirt", "pants", "shoes", "hands", "extra", "skirt", "mark")}
-        s.face = {n: Piece(coll, None, s.neck) for n in ("head", "nose", "hair", "beard", "brows", "lids", "white", "iris", "lip", "gap", "teeth", "tongue", "glasses", "tears")}
+        s.face = {n: Piece(coll, None, s.neck) for n in ("head", "nose", "hair", "beard", "brows", "lids", "white", "iris", "lip", "gap", "teeth", "tongue", "glasses", "tears", "cheeks", "spark", "lash", "ribbon")}
         s._dress(k)
         s.show(False)
 
@@ -404,7 +405,8 @@ class Puppet:
         for part, m in {"shirt": clay(k["shirt"]), "pants": clay(k["pants"]), "shoes": clay(k["shoe"], .6), "hands": skin, "extra": clay(k["tie"] or k["buttons"] or "#f0e6d0", .3), "skirt": clay(k["skirt"] or k["pants"]), "mark": clay(k["mark"], 0, .45, .4)}.items():
             s.body[part].mat = m
         for part, m in {"head": skin, "nose": clay(k["noseColor"] or k["skin"], .5), "hair": clay(k["hairColor"], .15, .5), "beard": clay(k["beardColor"] or k["hairColor"], .15), "brows": clay(k["brow"] or k["hairColor"], .1), "lids": skin,
-                        "white": gloss("#f4efe4", .22), "iris": gloss(k["iris"], .1), "lip": clay(lip, .1), "gap": clay("#3a0d10", 0, .6), "teeth": clay("#f3ecd9", 0, .35), "tongue": clay("#c9525a", 0, .4), "glasses": gloss(k["glasses"] or "#222222", .3), "tears": gloss("#8fd0f5", .05)}.items():
+                        "white": gloss("#f4efe4", .22), "iris": gloss(k["iris"], .1), "lip": clay(k["lips"] or lip, .1), "gap": clay("#3a0d10", 0, .6), "teeth": clay("#f3ecd9", 0, .35), "tongue": clay("#c9525a", 0, .4), "glasses": gloss(k["glasses"] or "#222222", .3), "tears": gloss("#8fd0f5", .05),
+                        "cheeks": clay(k["cheeks"] or k["skin"], 0, .6), "spark": glow("#ffffff", 1.1), "lash": clay(k["hairColor"], 0), "ribbon": clay(k["ribbon"], .4)}.items():
             s.face[part].mat = m
 
     def show(s, on=True):
@@ -505,12 +507,13 @@ class Puppet:
         s.neck.location = chest + Vector((0, -.015, .06))
         s.neck.rotation_euler = (-look[1] + jig(12, .008), roll_ + jig(13, .006), look[0] + jig(11, .008))
         c = (0, 0, R[2] * .92)
-        skull = blend(egg(c, R), egg((0, -.03, c[2] - R[2] * .42), (R[0] * .8, R[1] * .8, R[2] * .5)), k=.08)
+        skull = blend(egg(c, R), egg((0, -.03, c[2] - R[2] * .42), (R[0] * (.8 + .2 * k["chubby"]), R[1] * (.8 + .06 * k["chubby"]), R[2] * (.5 + .06 * k["chubby"]))), k=.08)
+        big = k["eye"] > 1.15     # big round eyes: lower on the face, wide open, with a light in them
         skull = s._mould(skull, mould, c, R)
         ears = [egg(surface(skull, c, (sd, .12, -.05)), (.03, .038, .055)) for sd in (-1, 1)]
         for d in dents: skull = carve(skull, d, .05)
         mk = tuple(sorted((a, round(b, 2)) for a, b in mould.items())) if mould else ()
-        still = (s.name, mk, k["head"], k["nose"], k["hair"], k["beard"], bool(k["glasses"])) if not dents else None
+        still = (s.name, mk, k["head"], k["nose"], k["hair"], k["beard"], bool(k["glasses"]), k["eye"], k["brows"], k["chubby"], k["mouth"]) if not dents else None
         K = lambda part, *a: None if still is None else (part, still, a)
         F = s.face
         F["head"].sculpt(lumpy(blend(skull, *ears, k=.025), .004, 9, seed), .0105, K("head"))
@@ -519,36 +522,49 @@ class Puppet:
         bad = set(pair(feel)) - set(FEEL)
         if bad: raise ValueError(f"No feeling named {', '.join(map(str, bad))}. Use: {', '.join(FEEL)}")
         f = [FEEL[n] for n in pair(feel)]
-        ez = c[2] + R[2] * .12
-        er = .058 * hd
-        sockets = [surface(skull, (0, 0, ez), (sd * .4, -1, 0)) + Vector((0, er * .42, 0)) for sd in (-1, 1)]
+        ez = c[2] + R[2] * (0 if big else .12)
+        er = .058 * hd * k["eye"]
+        sockets = [surface(skull, (0, 0, ez), (sd * (.46 if big else .4), -1, 0)) + Vector((0, er * (.5 if big else .42), 0)) for sd in (-1, 1)]
         F["white"].sculpt(blend(*[egg(p, er) for p in sockets], k=0), .0065, K("white"))
         gaze = eyes if eyes is not None else (look[0] * .5, look[1] * .5)
         gz = (round(clamp(gaze[0], -.75, .75), 2), round(clamp(gaze[1], -.6, .6), 2))
         g = Vector((math.sin(gz[0]), -math.cos(gz[0]) * math.cos(gz[1]), math.sin(gz[1]))).normalized()
-        F["iris"].sculpt(blend(*[egg(p + g * er * .66, er * .42) for p in sockets], k=0), .0045, K("iris", gz))
+        F["iris"].sculpt(blend(*[egg(p + g * er * (.46 if big else .66), er * (.62 if big else .42)) for p in sockets], k=0), .0045, K("iris", gz))
         beat = (t * .29 + seed * .37) % 1
         awake = 0 if (beat < .03 if blink is None else blink) else 1
-        cut = [round(mix(-1.02, .95, clamp(q.get("open", 1) * awake / 1.15)), 2) for q in f]
-        tilt = [round(q.get("tilt", 0) * .22, 2) for q in f]
+        if big and awake: F["spark"].sculpt(blend(*[egg(p + (g * 1.02 + Vector((-.2, 0, .3))).normalized() * er * 1.06, er * .17) for p in sockets], *[egg(p + (g + Vector((.22, 0, -.24))).normalized() * er * 1.07, er * .08) for p in sockets], k=0), .0035, K("spark", gz))
+        else: F["spark"].show(False)
+        cut = [round(mix(-1.02, .95, clamp((q.get("open", 1) + .3 * big) * awake / 1.15)), 2) for q in f]
+        tilt = [round(q.get("tilt", 0) * (.1 if big else .22), 2) for q in f]
         def lid(p, sd, cut, tilt):
-            ball = egg(p, er * 1.12)
+            ball = egg(p, er * 1.12) if awake or not big else egg(p + Vector((0, er * .42, 0)), er * 1.04)
             return (lambda P: np.maximum(ball[0](P), -(P[2] - p.z - cut * er + sd * tilt * (P[0] - p.x)))), ball[1]
         F["lids"].sculpt(blend(*[lid(p, sd, a, b) for p, sd, a, b in zip(sockets, (-1, 1), cut, tilt)], k=0), .0065, K("lids", *cut, *tilt))
+        if big and not awake:     # closed: a flatter lid with a curved line of lashes
+            F["white"].show(False); F["iris"].show(False)
+            arc = lambda p, a: p + Vector((math.sin(a) * er * .86, er * .42 - er * 1.05 * math.cos(a) * .93, -er * (.12 + .34 * math.cos(a))))
+            F["lash"].sculpt(blend(*[roll(arc(p, a), arc(p, a + .3), .0075) for p in sockets for a in np.arange(-1.05, .9, .3)], *[roll(arc(p, sd * 1.0), arc(p, sd * 1.0) + Vector((sd * er * .32, 0, -er * .1)), .0065, .003) for p, sd in zip(sockets, (-1, 1))], k=.003), .0045, K("closed"))
+        elif big:                 # lashes, on the edge of the upper lid
+            F["lash"].sculpt(blend(*[roll(p + Vector((sd * er * 1.03 * math.cos(a), -er * .3, er * math.sin(a) * (cut[0] if awake else -.6))), p + Vector((sd * er * 1.4 * math.cos(a - .1), -er * .34, er * (math.sin(a) * (cut[0] if awake else -.6) + .22 * (1 if awake else -1)))), .0075, .003) for p, sd in zip(sockets, (-1, 1)) for a in (.25, .62)], k=0), .0045, K("lash", *cut))
+        else: F["lash"].show(False)
+        if k["cheeks"]: F["cheeks"].sculpt(skin_patch(skull, lambda x, z: (np.hypot((np.abs(x) - R[0] * .62) / (R[0] * .2), (z - c[2] + R[2] * .36) / (R[0] * .15)) - 1) * R[0] * .15, .007, ((-R[0] * 1.1, -.45, c[2] - R[2] * .62), (R[0] * 1.1, 0, c[2] - R[2] * .1))), .006, K("cheeks"))
+        else: F["cheeks"].show(False)
         nr = .05 * hd * k["nose"]
-        np_ = surface(skull, (0, 0, c[2] - R[2] * .16), (0, -1, 0))
+        np_ = surface(skull, (0, 0, c[2] - R[2] * (.24 if big else .16)), (0, -1, 0))
         F["nose"].sculpt(egg(np_ + Vector((0, -nr * .35, 0)), (nr, nr * .95, nr * 1.05)), .0085, K("nose"))
         brow = [(round(q.get("brow", 0) + (.15 if m != "M" else 0), 2), q.get("tilt", 0) + .22) for q in f]
         rolls = []
         for p, sd, (br, bt) in zip(sockets, (-1, 1), brow):
-            z = p.z + er * (1.42 + br * .5)
+            z = p.z + er * ((1.24 + br * .3) if big else (1.42 + br * .5))
             ends = [surface(skull, (0, 0, z + dz), (p.x + dx, -(R[1] ** 2 * .8) ** .5, 0)) + Vector((0, -.006, 0)) for dx, dz in ((-sd * er * .85, bt * .022), (0, .012 - abs(bt) * .004), (sd * er * .95, -bt * .022))]
-            rolls += [roll(ends[0], ends[1], .0145, .0165), roll(ends[1], ends[2], .0165, .011)]
+            th = k["brows"]
+            if big: ends = [ends[1] + (q - ends[1]) * .62 for q in ends]
+            rolls += [roll(ends[0], ends[1], .0145 * th, .0165 * th), roll(ends[1], ends[2], .0165 * th, .011 * th)]
         F["brows"].sculpt(blend(*rolls, k=.008), .007, K("brows", *brow))
         shape = pair(mouth) if mouth else (m, m) if m != "M" else tuple(q.get("m", "M") for q in f)
         bad = set(shape) - set(MOUTHS)
         if bad: raise ValueError(f"No mouth named {', '.join(bad)}. Use: {', '.join(MOUTHS)}")
-        s._mouth(skull, (c[2] - R[2] * .52), shape, hd, K)
+        s._mouth(skull, (c[2] - R[2] * (.52 + .06 * big)), shape, hd * k["mouth"], K)
         s._hair(skull, c, R, K, mk)
         if tears > 0:
             drops = []
@@ -578,7 +594,7 @@ class Puppet:
         F["gap"].sculpt(skin_patch(skull, e(0), .009, box), .005, K("gap", shape))
         for n in ("lip", "teeth", "tongue"): F[n].show(False)
         if h <= 0: return
-        inner, outer = e(0), e(.013)
+        inner, outer = e(0), e(.013 * min(1, hd))
         F["lip"].sculpt(skin_patch(skull, lambda x, z: np.maximum(outer(x, z), -inner(x, z)), .015, box), .005, K("lip", shape))
         if teeth:
             F["teeth"].sculpt(skin_patch(skull, lambda x, z: np.maximum(inner(x, z) + .003, (h * .3 - mid(x, z)) if teeth == 1 else .003 - np.abs(mid(x, z))), .0125, box), .0045, K("teeth", shape))
@@ -587,7 +603,7 @@ class Puppet:
 
     def _hair(s, skull, c, R, K, mk):
         k, F, style = s.looks, s.face, s.looks["hair"]
-        styles = ("short", "messy", "curly", "long", "bun", "braids", "bald", "beanie")
+        styles = ("short", "messy", "curly", "long", "bun", "braids", "pigtails", "bald", "beanie")
         if style not in styles: raise ValueError(f"No hair named {style}. Use: {', '.join(styles)}")
         def cap(thick, line, back=.75, comb=.006, freq=26):
             def d(P):
@@ -597,7 +613,7 @@ class Puppet:
                 n = n - thick - comb * np.sin(a * freq + np.sin(y * 14) * 1.2)
                 return np.maximum(n, -(z - c[2] - line + back * y) * .8)
             return d, (skull[1][0] - thick - .02, skull[1][1] + thick + .02)
-        if style == "bald": F["hair"].show(False)
+        if style == "bald": F["hair"].show(False); F["ribbon"].show(False)
         else:
             top = skull[1][1][2]
             side = lambda sd, z, y=.0: surface(skull, (0, 0, z), (sd, y, 0))
@@ -627,6 +643,26 @@ class Puppet:
                     for sd in (-1, 1):
                         q = side(sd, c[2] - .03, .35) + Vector((sd * .02, 0, 0))
                         parts += [egg(q + Vector((sd * .02 * math.sin(i * .5), -.012 * i, -.05 * i)), (.042 - i * .003, .036 - i * .002, .036)) for i in range(6)]
+                if style == "pigtails":     # a parted fringe and two bunches tied high with ribbons
+                    parts = [cap(.026, R[2] * .18, .8)]
+                    for i in range(9):
+                        x = (i - 4) / 4
+                        z = c[2] + R[2] * (.74 - .2 * x * x + .03 * (i % 2))
+                        q = surface(skull, (0, 0, z), (x * 1.15, -1, 0)) + Vector((0, -.006, 0))
+                        m_ = surface(skull, c, (x * .95, -.75, 1.0 - .25 * abs(x))) + Vector((0, -.004, .004))
+                        parts.append(roll(m_, q, .038, .021))
+                    for sd in (-1, 1):
+                        q = side(sd, c[2] + R[2] * .42, .25)
+                        o = Vector((sd, .1, .25)).normalized()
+                        parts += [roll(q, q + o * .05, .03, .03), roll(q + o * .085, q + o * .13 + Vector((sd * .015, 0, -.09)), .056, .05), roll(q + o * .13 + Vector((sd * .015, 0, -.09)), q + o * .13 + Vector((sd * .045, -.01, -.19)), .05, .012)]
+            if style == "pigtails":
+                tie = []
+                for sd in (-1, 1):
+                    q = surface(skull, (0, 0, c[2] + R[2] * .42), (sd, .25, 0)) + Vector((sd, .1, .25)).normalized() * .045
+                    f = q + Vector((0, -.05, .01))
+                    tie += [ring(q, .034, .013, (0, sd * 1.1, 0)), egg(f, .017), egg(f + Vector((-.034, 0, .008)), (.032, .013, .025), (0, -.35, 0)), egg(f + Vector((.034, 0, .008)), (.032, .013, .025), (0, .35, 0))]
+                F["ribbon"].sculpt(blend(*tie, k=.006), .0065, K("ribbon"))
+            else: F["ribbon"].show(False)
             F["hair"].sculpt(blend(*parts, k=.012), .0105, K("hair"))
         if k["beard"] == "full":
             F["beard"].sculpt(carve(cap(.028, -9, 0, .005, 30), blend(egg((0, -R[1], c[2] - R[2] * .5), (.1, .2, .062)), brick((0, 0, c[2] + .28 - R[2] * .18), (1, 1, .56), .01), brick((0, .36, 0), (1, .6, 2), .01), k=.02)), .0105, K("beard"))

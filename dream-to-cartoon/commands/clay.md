@@ -32,7 +32,9 @@ Copy `examples/clay/` to a new folder (`PROJECT`), make an `assets` folder in it
 
 **Moving things.** `piece.at(place, rot, scale)` moves a lump, `piece.sculpt(solid, cell)` gives it a new shape in this photo, `piece.show(False)` hides it. Set `show` in every shot of that place.
 
-**People.** `a = s.person('name', looks)`, where the name is the `who` of their lines. Looks: `skin shirt pants shoe skirt tie buttons` (colours), `sleeve` (.3 short, 1 long), `hair` (`short messy curly long bun braids bald beanie`), `hairColor`, `brow`, `beard` (`full moustache`), `beardColor`, `glasses` (colour), `iris`, `nose` (size), `noseColor`, `tall` (.75 is a child), `wide`, `head` (size).
+**People.** `a = s.person('name', looks)`, where the name is the `who` of their lines. Looks: `skin shirt pants shoe skirt tie buttons` (colours), `sleeve` (.3 short, 1 long), `hair` (`short messy curly long bun braids pigtails bald beanie`; pigtails are tied with a `ribbon` colour), `hairColor`, `brow`, `beard` (`full moustache`), `beardColor`, `glasses` (colour), `iris`, `nose` (size), `noseColor`, `tall` (.75 is a child), `wide`, `head` (size), `eye`, `mouth` and `brows` (sizes), `lips` and `cheeks` (colours), `chubby` 0 to 1.
+
+A cute child: `tall=.6, wide=.88, head=.9, eye=1.38, nose=.45, brows=.55, mouth=.68, chubby=1`, a `cheeks` colour a little redder than the skin and short sleeves. An `eye` above 1.15 becomes big and shiny with lashes. The normal face made small looks like a grumpy adult.
 
 **Acting.** `a.play(at, turn, look=(side, up), eyes=(side, up), feel=..., ...)` in every shot, with
 - `feel`: `calm happy joy sad angry shocked worried proud tired strain cry` and `fake` (a smile that isn't meant); `mouth` forces a mouth shape. Either can be a pair, one for each half of the face; `blink` True or False

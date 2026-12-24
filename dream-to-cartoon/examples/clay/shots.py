@@ -17,7 +17,7 @@ def build(v):
     s.light("#ffd6bb", 42, (1.8, -3.2, 1.3), size=2.5)
 
     # ---- the people: "girl" and "potter" are the names used as "who" in script.json
-    girl = s.person("girl", skin="#8d5a3b", hair="braids", hairColor="#1d1310", shirt="#e8b23a", skirt="#3f8f86", tall=.82)
+    girl = s.person("girl", skin="#8d5a3b", hair="braids", hairColor="#1d1310", shirt="#e8b23a", skirt="#3f8f86", tall=.78, head=.92, eye=1.35, nose=.5, brows=.6, mouth=.75, cheeks="#a5604a", chubby=.8)
     potter = s.person("potter", skin="#d79a72", hair="bald", beard="moustache", beardColor="#d8d2c4", brow="#d8d2c4", shirt="#6f86b5", pants="#54443a", buttons="#f0e6d0", wide=1.15)
 
     # ---- the pot, its crack, and what grows out of it
