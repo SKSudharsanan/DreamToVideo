@@ -1,0 +1,11 @@
+{
+ "engine": "clay",
+ "ink": "#fff6e6",
+ "sub": "#f0e2c8",
+ "accent": "#ffc94d",
+ "light": 1,
+ "size": 720,
+ "samples": 8,
+ "boil": 1,
+ "flicker": 1
+}

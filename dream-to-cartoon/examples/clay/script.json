@@ -1,0 +1,22 @@
+{
+ "style": "clay",
+ "format": "tall",
+ "ambience": "none",
+ "font": "assets/font.ttf",
+ "handle": "@yourhandle",
+ "tail": 1.6,
+ "cast": {
+  "girl": { "color": "#ffd98a" },
+  "potter": { "color": "#bfe3ff" }
+ },
+ "lines": [
+  { "id": "ask", "who": "girl", "dur": 2.4, "gap": 0.5, "text": "This pot is cracked. Throw it out?", "sub": "optional second language goes here" },
+  { "id": "wait", "who": "potter", "dur": 1.8, "gap": 0.5, "text": "Give it one night." },
+  { "id": "grow", "dur": 1.8, "gap": 0.4 },
+  { "id": "wow", "who": "girl", "dur": 1.4, "gap": 0.1, "text": "It was a door!" }
+ ],
+ "sounds": [
+  { "at": "grow", "type": "squish", "shift": 0.1, "dur": 1.1 },
+  { "at": "grow", "type": "pop", "shift": 1.35 }
+ ]
+}

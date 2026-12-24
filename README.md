@@ -4,6 +4,8 @@
 
 **New: voxel stories.** Tell a story and get it acted by 3D voxel people in a world drawn fully in code, with mouths that follow the voice. No images to make: `/dtc dream --style voxel`.
 
+**New: clay stories.** The same, as stop-motion claymation: plasticine puppets with fingerprints on them that can be squeezed, stretched and moulded. Made in Blender by code: `/dtc dream --style clay`.
+
 **Lyric videos.** Give it a song you made (Suno works well) and the lyrics. You get a landscape cartoon where characters act out the song, dance on the beat, sing along, and every word lights up as it's sung. It's drawn entirely in code: no images or voices to generate.
 
 ## You need
@@ -28,6 +30,7 @@
 /dtc lyric --song song.mp3 --style comic --character-sheet my-characters.png
 /dtc dream --style papercut
 /dtc dream --style voxel
+/dtc dream --style clay
 /dtc styles
 /dtc new-style
 /dtc outro
@@ -40,7 +43,7 @@
 | `styles` | shows the styles |
 | `new-style` | builds your own style |
 
-**Styles:** `comic`, `papercut`, `stickman`, `whiteboard`, `blackboard`, `voxel` (dream only; needs Node.js, Playwright and three.js). More options: `--lyrics`, `--sub english`, `--handle @you`, `--look "pastel, rainy"`. Leave out what you don't know and Claude will ask.
+**Styles:** `comic`, `papercut`, `stickman`, `whiteboard`, `blackboard`, `voxel` (dream only; needs Node.js, Playwright and three.js), `clay` (dream only; needs Blender or `pip install bpy`). More options: `--lyrics`, `--sub english`, `--handle @you`, `--look "pastel, rainy"`. Leave out what you don't know and Claude will ask.
 
 `/dtc` is a small helper skill: install [dtc.zip](https://github.com/SKSudharsanan/DreamToVideo/releases/latest/download/dtc.zip) the same way as the main skill, next to it. Without it, use `/dream-to-cartoon` with the same words.
 

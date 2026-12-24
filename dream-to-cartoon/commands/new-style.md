@@ -1,6 +1,6 @@
 # Command: new-style
 
-For a new look of the 3D style, copy `styles/voxel/`: its `look.json` keys are listed in `commands/voxel.md`. The steps below are for the other styles.
+For a new look of a 3D style, copy `styles/voxel/` or `styles/clay/`: their `look.json` keys are listed in the `style.md` next to it. The steps below are for the other styles.
 
 Add a style without changing the rest of the skill. A style is one folder:
 ```

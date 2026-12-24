@@ -61,7 +61,16 @@ def thud(d=.7):
 def bell(d=1.4):
     t = tt(d)
     return sum(a * np.sin(2 * np.pi * 1174.7 * k * t) * np.exp(-t * k / .5) for k, a in ((1, 1), (2.01, .3), (3.02, .12))) * np.minimum(1, t / .004) * .1
-SOUNDS = {f.__name__: f for f in (whoosh, rumble, tick, typing, thud, bell)}
+def squish(d=.5):  # wet clay being pressed: noise through a narrow band that slides down in little steps
+    t, out = tt(d), np.zeros(int(d * SR))
+    for k in range(5):
+        env = np.exp(-((t - d * (.1 + k * .18)) / (d * .09)) ** 2)
+        out += band(noise(d), 900 * .8 ** k, 1500 * .8 ** k) * env * (1.4 - k * .12)
+    return out * .8
+def pop(d=.22):
+    t = tt(d)
+    return np.sin(2 * np.pi * np.cumsum(260 + 900 * np.minimum(1, t / .05)) / SR) * np.exp(-t / .035) * np.minimum(1, t / .002) * .45
+SOUNDS = {f.__name__: f for f in (whoosh, rumble, tick, typing, thud, bell, squish, pop)}
 
 voice, fx, music = np.zeros((2, N)), np.zeros((2, N)), np.zeros((2, N))
 for line in timing["lines"].values():
